@@ -2,13 +2,13 @@
 
 A responsive dining room concept built with HTML, CSS and vanilla JavaScript. Browse six dishes, explore the dining room and put together a plan for a visit.
 
-[Mobile preview](docs/mobile.png) · [Menu data](menu.js) · [Interaction code](site.js)
+[Live demo ↗](https://ahmedgammal00.github.io/yummy-restaurant/) · [Mobile preview](docs/mobile.png) · [Menu data](menu.js) · [Interaction code](site.js)
 
 ![Yummy desktop homepage with the featured chilli tofu dish](docs/desktop.png)
 
 ## Try it
 
-Open `index.html` in a modern browser. The photos and scripts are local and the site needs no build step.
+[Visit the live demo](https://ahmedgammal00.github.io/yummy-restaurant/) or open `index.html` in a modern browser. The photos and scripts are local and the site needs no build step.
 
 - Use the arrows to cycle through the kitchen picks. Choose **Lunch** to filter the menu.
 - Open a gallery photo and use the arrow keys to navigate. Press Escape to close it.
