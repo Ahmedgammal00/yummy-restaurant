@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore Yummy's seasonal plates, peek inside the dining room and plan a visit with friends. An interactive restaurant concept.">
+  <meta name="theme-color" content="#faf7ee">
+  <title>Yummy. Seasonal kitchen & dining room</title>
+  <link rel="icon" href="images/tomato.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="menu.js" defer></script>
+  <script src="site.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#menu">Skip to menu</a>
+  <header class="wrap">
+    <a class="brand" href="#top">Yummy<span>.</span></a>
+    <nav id="nav" aria-label="Main">
+      <a href="#menu">Menu</a><a href="#space">Our space</a><a href="#events">Events</a><a href="#gallery">Gallery</a>
+    </nav>
+    <button class="pill dark" data-plan>Plan a visit <span aria-hidden="true">↗</span></button>
+    <button id="toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+  </header>
+
+  <main>
+    <section class="wrap hero" aria-label="Welcome">
+      <div class="intro">
+        <p class="eyebrow"><img src="images/tomato.svg" alt="" width="29" height="29"> Seasonal kitchen &amp; dining room</p>
+        <h1>Come hungry.<br><em>Stay awhile.</em></h1>
+        <p class="lead">Bright plates, good company and a little extra time around the table. There’s always room for one more.</p>
+        <div class="actions">
+          <a class="pill" href="#menu">Explore menu <span aria-hidden="true">↓</span></a>
+          <a class="text-link" href="#space">Inside Yummy <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="feature" aria-label="Kitchen picks">
+        <div class="plate">
+          <img id="dish" src="images/menu/menu-item-1.webp" fetchpriority="high" alt="Chilli tofu">
+          <div class="sticker" aria-hidden="true"><i>✳</i>Kitchen<br>pick</div>
+          <svg viewBox="0 0 104 86" aria-hidden="true" class="rays"><path d="M15 62Q90 23 84 36Q79 42 15 62M3 48Q49 -3 52 5Q57 13 3 48M20 79Q102 71 98 81Q95 89 20 79" fill="currentColor"/></svg>
+        </div>
+        <div class="controls">
+          <button id="prev" class="arrow" aria-label="Previous dish">←</button>
+          <div aria-live="polite"><strong id="dish-name">Chilli tofu</strong><span class="count" id="counter"></span></div>
+          <button id="next" class="arrow" aria-label="Next dish">→</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu" class="block">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="eyebrow">01 &nbsp; / &nbsp; From the kitchen</p><h2>On the <em>menu.</em></h2></div>
+          <div id="filters" aria-label="Filter dishes" role="group"></div>
+        </div>
+        <div id="plates" class="grid"></div>
+        <noscript>Please enable JavaScript to browse the full menu.</noscript>
+      </div>
+    </section>
+
+    <section id="space" class="wrap block split">
+      <img src="images/about.webp" loading="lazy" alt="Sunlit dining room with woven lamps and white wooden chairs">
+      <div><p class="eyebrow">02 &nbsp; / &nbsp; Our space</p>
+        <h2>Take a <em>seat.</em></h2>
+        <p class="lead">A sunny corner for a solo lunch. A long table for everyone you know. Our dining room changes pace as the day unfolds.</p>
+        <p>Tuesday to Sunday &nbsp; · &nbsp; Noon to 10 pm</p>
+        <button class="pill" data-plan>Plan a visit <span aria-hidden="true">↗</span></button>
+      </div>
+    </section>
+
+    <section id="events" class="wrap block">
+      <p class="eyebrow">03 &nbsp; / &nbsp; Events</p><h2>Better <em>together.</em></h2>
+      <div class="grid">
+        <article><img loading="lazy" src="images/events-2.webp" alt="Dinner with friends by candlelight"><h3>Family feasts</h3><p>Gather your favourite people and pass the plates around.</p></article>
+        <article><img loading="lazy" src="images/events-3.webp" alt="Table with glasses and folded red napkins"><h3>Private dinners</h3><p>A dressed table and a quiet corner for your next celebration.</p></article>
+        <article><img loading="lazy" src="images/events-1.webp" alt="Guests in a hall under colourful lights"><h3>Big occasions</h3><p>Make the whole room yours for an evening of food and music.</p></article>
+      </div>
+    </section>
+
+    <section id="gallery" class="wrap block">
+      <p class="eyebrow">04 &nbsp; / &nbsp; Gallery</p><h2>Life at <em>Yummy.</em></h2>
+      <div id="photos"></div>
+    </section>
+  </main>
+  <footer class="wrap"><a class="brand" href="#top">Yummy<span>.</span></a><small>Restaurant concept · Demo only</small><a href="#top">Back to top ↑</a></footer>
+
+  <dialog id="lightbox" aria-label="Dining room photos">
+    <button class="close" aria-label="Close gallery">×</button>
+    <img alt="" id="large">
+    <div class="controls"><button class="arrow" id="back" aria-label="Previous photo">←</button><span id="caption" aria-live="polite"></span><button id="forward" class="arrow" aria-label="Next photo">→</button></div>
+  </dialog>
+  <dialog id="planner" aria-labelledby="visit-heading">
+    <button class="close" aria-label="Close planner">×</button>
+    <h2 id="visit-heading">Plan a <em>visit.</em></h2>
+    <p>Make a note for your group. This demo won’t reserve a table or send any details.</p>
+    <form id="plan-form">
+      <label>Date<input type="date" id="date" required></label>
+      <label>Time<select id="time"></select></label>
+      <label>Guests<select id="guests"></select></label>
+      <button class="pill">Create my plan <span aria-hidden="true">↗</span></button>
+    </form>
+    <output id="summary" for="date time guests" aria-live="polite"></output>
+  </dialog>
+</body>
+</html>
